@@ -1,0 +1,78 @@
+   Building cortexdj @ file:///Users/lukemainwaring/projects/cortexdj/backend
+      Built cortexdj @ file:///Users/lukemainwaring/projects/cortexdj/backend
+Uninstalled 1 package in 1ms
+Installed 1 package in 1ms
+features: 20s
+fold  0 init  0:  0.5577    0.6091    0.5834
+fold  0 init  1:  0.5539    0.6080    0.5810
+fold  0 init  2:  0.5549    0.6092    0.5821
+fold  0 init  3:  0.5597    0.6086    0.5841
+fold  0 init  4:  0.5573    0.6083    0.5828
+fold  0 init  5:  0.5554    0.6091    0.5822
+fold  0 init  6:  0.5562    0.6080    0.5821
+fold  0 init  7:  0.5555    0.6083    0.5819
+fold  0 init  8:  0.5558    0.6086    0.5822
+fold  0 init  9:  0.5551    0.6097    0.5824
+fold  0 init 10:  0.5556    0.6077    0.5817
+fold  1 init  0:  0.5583    0.5994    0.5789
+fold  1 init  1:  0.5575    0.5988    0.5782
+fold  2 init  0:  0.5587    0.6015    0.5801
+fold  2 init  2:  0.5590    0.6015    0.5803
+fold  3 init  0:  0.5674    0.6065    0.5870
+fold  3 init  3:  0.5661    0.6069    0.5865
+fold  4 init  0:  0.5542    0.5939    0.5741
+fold  4 init  4:  0.5541    0.5920    0.5730
+fold  5 init  0:  0.5616    0.5994    0.5805
+fold  5 init  5:  0.5618    0.6001    0.5809
+fold  6 init  0:  0.5655    0.6004    0.5829
+fold  6 init  6:  0.5639    0.5998    0.5819
+fold  7 init  0:  0.5626    0.5984    0.5805
+fold  7 init  7:  0.5643    0.5986    0.5815
+fold  8 init  0:  0.5645    0.6037    0.5841
+fold  8 init  8:  0.5648    0.6022    0.5835
+fold  9 init  0:  0.5542    0.5945    0.5744
+fold  9 init  9:  0.5533    0.5954    0.5743
+fold 10 init  0:  0.5534    0.6006    0.5770
+fold 10 init 10:  0.5521    0.5993    0.5757
+total: 162s
+
+reference (fold 0, init 0):  0.5577    0.6091    0.5834
+  spread across participants:  0.0533    0.0798    0.0531
+
+fold seed only (10 reruns)   arousal   valence      mean
+  headline min                   0.5534    0.5939    0.5741
+  headline max                   0.5674    0.6065    0.5870
+  headline mean                  0.5601    0.5998    0.5799
+  headline sd                    0.0051    0.0038    0.0041
+  max |shift| from reference     0.0097    0.0152    0.0094
+  participant sd, median         0.0240    0.0183    0.0158
+  participant sd, max            0.0417    0.0421    0.0347
+  participant range, median      0.0770    0.0624    0.0517
+  participant range, max         0.1516    0.1590    0.1226
+  sd over participants of shift  0.0364    0.0350    0.0250
+
+init seed only (10 reruns)   arousal   valence      mean
+  headline min                   0.5539    0.6077    0.5810
+  headline max                   0.5597    0.6097    0.5841
+  headline mean                  0.5560    0.6086    0.5823
+  headline sd                    0.0016    0.0006    0.0008
+  max |shift| from reference     0.0038    0.0014    0.0024
+  participant sd, median         0.0043    0.0038    0.0027
+  participant sd, max            0.0085    0.0095    0.0051
+  participant range, median      0.0150    0.0118    0.0092
+  participant range, max         0.0319    0.0300    0.0206
+  sd over participants of shift  0.0079    0.0073    0.0056
+
+both (10 reruns)   arousal   valence      mean
+  headline min                   0.5521    0.5920    0.5730
+  headline max                   0.5661    0.6069    0.5865
+  headline mean                  0.5597    0.5995    0.5796
+  headline sd                    0.0052    0.0040    0.0042
+  max |shift| from reference     0.0084    0.0172    0.0104
+  participant sd, median         0.0228    0.0185    0.0160
+  participant sd, max            0.0393    0.0442    0.0338
+  participant range, median      0.0763    0.0575    0.0515
+  participant range, max         0.1504    0.1653    0.1238
+  sd over participants of shift  0.0360    0.0349    0.0245
+
+wrote /Users/lukemainwaring/projects/cortexdj/.scratch/band-feature-models/evidence/chance-drift.json

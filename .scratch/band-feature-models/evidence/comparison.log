@@ -1,0 +1,74 @@
+linear  fold seed 0:    0.5577   0.6091   0.5834  (8s)
+linear  fold seed 1:    0.5583   0.5994   0.5789  (8s)
+linear  fold seed 2:    0.5587   0.6015   0.5801  (8s)
+linear  fold seed 3:    0.5674   0.6065   0.5870  (8s)
+linear  fold seed 4:    0.5542   0.5939   0.5741  (8s)
+linear  fold seed 5:    0.5616   0.5994   0.5805  (8s)
+linear  fold seed 6:    0.5655   0.6004   0.5829  (8s)
+linear  fold seed 7:    0.5626   0.5984   0.5805  (8s)
+linear  fold seed 8:    0.5645   0.6037   0.5841  (8s)
+linear  fold seed 9:    0.5542   0.5945   0.5744  (8s)
+mlp     fold seed 0:    0.5477   0.5887   0.5682  (18s)
+mlp     fold seed 1:    0.5425   0.5748   0.5586  (18s)
+mlp     fold seed 2:    0.5438   0.5778   0.5608  (17s)
+mlp     fold seed 3:    0.5553   0.5834   0.5693  (18s)
+mlp     fold seed 4:    0.5446   0.5726   0.5586  (18s)
+mlp     fold seed 5:    0.5495   0.5761   0.5628  (18s)
+mlp     fold seed 6:    0.5495   0.5818   0.5657  (19s)
+mlp     fold seed 7:    0.5511   0.5795   0.5653  (19s)
+mlp     fold seed 8:    0.5483   0.5767   0.5625  (22s)
+mlp     fold seed 9:    0.5406   0.5752   0.5579  (24s)
+graph   fold seed 0:    0.5363   0.5635   0.5499  (1959s)
+graph   fold seed 1:    0.5349   0.5487   0.5418  (1969s)
+graph   fold seed 2:    0.5376   0.5550   0.5463  (1962s)
+graph   fold seed 3:    0.5445   0.5525   0.5485  (1966s)
+graph   fold seed 4:    0.5391   0.5522   0.5456  (1947s)
+graph   fold seed 5:    0.5440   0.5543   0.5492  (1965s)
+graph   fold seed 6:    0.5412   0.5630   0.5521  (1954s)
+graph   fold seed 7:    0.5406   0.5517   0.5462  (1949s)
+graph   fold seed 8:    0.5331   0.5473   0.5402  (793s)
+graph   fold seed 9:    0.5401   0.5516   0.5459  (792s)
+/Users/lukemainwaring/projects/cortexdj/backend/.venv/lib/python3.14/site-packages/scipy/stats/_distn_infrastructure.py:2337: RuntimeWarning: invalid value encountered in multiply
+  lower_bound = _a * scale + loc
+/Users/lukemainwaring/projects/cortexdj/backend/.venv/lib/python3.14/site-packages/scipy/stats/_distn_infrastructure.py:2338: RuntimeWarning: invalid value encountered in multiply
+  upper_bound = _b * scale + loc
+/Users/lukemainwaring/projects/cortexdj/backend/.venv/lib/python3.14/site-packages/scipy/stats/_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+total: 2798s
+
+model     arousal  valence     mean   sd across participants      extreme scores
+linear     0.5605   0.6007   0.5806      0.0497   0.0790   0.0509   7.4%
+mlp        0.5473   0.5787   0.5630      0.0475   0.0724   0.0484   69.7%
+graph      0.5391   0.5540   0.5466      0.0396   0.0626   0.0450   36.3%
+
+nested over participants:    0.5605   0.6007   0.5806   picked: {'linear': 32, 'mlp': 0, 'graph': 0}
+
+mlp against linear
+  gain:   -0.0132  -0.0220  -0.0176
+  95% interval on the mean gain: -0.0249 to -0.0104
+  sd of the per-participant differences: 0.0201
+  participants better / worse on the mean: 6 / 26
+  Wilcoxon one-sided p: 1.0000 (times 2 for Holm's first step: 1.0000)
+
+graph against linear
+  gain:   -0.0213  -0.0467  -0.0340
+  95% interval on the mean gain: -0.0424 to -0.0257
+  sd of the per-participant differences: 0.0232
+  participants better / worse on the mean: 2 / 30
+  Wilcoxon one-sided p: 1.0000 (times 2 for Holm's first step: 1.0000)
+
+nested figure against linear
+  gain:    0.0000   0.0000   0.0000
+  95% interval on the mean gain: +nan to +nan
+  sd of the per-participant differences: 0.0000
+  participants better / worse on the mean: 0 / 0
+  Wilcoxon one-sided p: nan (times 1 for Holm's first step: 1.0000)
+
+graph against mlp
+  gain:   -0.0081  -0.0247  -0.0164
+  95% interval on the mean gain: -0.0219 to -0.0109
+  sd of the per-participant differences: 0.0153
+  participants better / worse on the mean: 6 / 26
+  Wilcoxon one-sided p: 1.0000 (times 1 for Holm's first step: 1.0000)
+
+wrote /Users/lukemainwaring/projects/cortexdj/.scratch/band-feature-models/evidence/comparison.json
