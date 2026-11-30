@@ -5,7 +5,7 @@ this file and reports upstream changes since the pinned commit, plus upstream sk
 here. The `updating-deps` skill runs it in Phase 4. Only the `engineering` and `productivity`
 buckets are tracked.
 
-Upstream commit: 5863806
+Upstream commit: adadb05
 
 ## Vendored
 
