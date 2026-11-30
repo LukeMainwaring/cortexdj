@@ -6,7 +6,8 @@ import { memo, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useLocalStorage } from "usehooks-ts";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { type ChatMessage, isTurnActive } from "@/lib/types";
+import type { ChatMessage } from "@/lib/types";
+import { isTurnActive } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import {
   PromptInput,

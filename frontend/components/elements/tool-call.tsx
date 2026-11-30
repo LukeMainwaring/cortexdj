@@ -1,11 +1,7 @@
 "use client";
 
-import {
-  type DynamicToolUIPart,
-  getToolName,
-  isToolOutputErrorUIPart,
-  type ToolUIPart,
-} from "ai";
+import type { DynamicToolUIPart, ToolUIPart } from "ai";
+import { getToolName, isToolOutputErrorUIPart } from "ai";
 import { CheckCircle, ChevronDown, Loader2, X } from "lucide-react";
 import {
   Collapsible,

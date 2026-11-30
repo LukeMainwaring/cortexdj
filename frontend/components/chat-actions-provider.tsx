@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, type ReactNode, useContext } from "react";
+import type { ReactNode } from "react";
+import { createContext, useContext } from "react";
 
 // What a component outside the input box may do with the open chat. Both send
 // actions resolve once the turn ends: true when it ended without an error (a
