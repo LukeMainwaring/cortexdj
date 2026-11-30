@@ -5,7 +5,8 @@ import { DefaultChatTransport } from "ai";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useInvalidateThread } from "@/api/hooks/threads";
-import { type ChatMessage, isTurnActive } from "@/lib/types";
+import type { ChatMessage } from "@/lib/types";
+import { isTurnActive } from "@/lib/types";
 import { ChatActionsProvider } from "./chat-actions-provider";
 import { ChatHeader } from "./chat-header";
 import { ChatInput } from "./chat-input";
@@ -33,8 +34,9 @@ export function Chat({
   const router = useRouter();
   const invalidateThread = useInvalidateThread();
 
-  // Set by onError, which fires both for a failed request and for an error event mid-stream:
-  // sendMessage itself resolves either way, so this is how a caller learns the turn failed.
+  // Set from onFinish's isError, true both for a failed request and for an error event
+  // mid-stream and false for a stopped turn: sendMessage itself resolves either way, so this
+  // is how a caller learns the turn failed.
   const turnFailedRef = useRef(false);
 
   const { messages, sendMessage, regenerate, status, stop, error } =
@@ -42,10 +44,12 @@ export function Chat({
       id,
       messages: initialMessages,
       onError: (turnError) => {
-        turnFailedRef.current = true;
         console.error("Chat error:", turnError);
       },
-      onFinish: () => invalidateThread(id),
+      onFinish: ({ isError }) => {
+        turnFailedRef.current = isError;
+        invalidateThread(id);
+      },
       throttle: 100,
       transport: CHAT_TRANSPORT,
     });

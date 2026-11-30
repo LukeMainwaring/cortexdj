@@ -1,12 +1,8 @@
 "use client";
 
-import {
-  type DynamicToolUIPart,
-  getToolName,
-  isToolOutputErrorUIPart,
-  type ToolUIPart,
-} from "ai";
-import { CheckCircle, ChevronDown, Loader2, X } from "lucide-react";
+import type { DynamicToolUIPart, ToolUIPart } from "ai";
+import { getToolName, isToolOutputErrorUIPart } from "ai";
+import { Ban, CheckCircle, ChevronDown, Clock, Loader2, X } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
@@ -34,6 +30,9 @@ export function ToolCall({
     (isStreaming && part.state === "output-available");
   const isError = isToolOutputErrorUIPart(part);
   const isComplete = !isRunning && part.state === "output-available";
+  const isAwaitingApproval =
+    part.state === "approval-requested" || part.state === "approval-responded";
+  const isDenied = part.state === "output-denied";
 
   return (
     <Collapsible defaultOpen={false}>
@@ -50,6 +49,12 @@ export function ToolCall({
           ) : null}
           {isError ? (
             <X className="text-red-600 dark:text-red-500" size={14} />
+          ) : null}
+          {isAwaitingApproval ? (
+            <Clock className="text-muted-foreground" size={14} />
+          ) : null}
+          {isDenied ? (
+            <Ban className="text-muted-foreground" size={14} />
           ) : null}
           <span className="truncate font-medium">
             {formatToolName(toolName)}

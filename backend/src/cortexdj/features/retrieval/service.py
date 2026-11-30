@@ -94,7 +94,7 @@ async def encode_session_to_clap_space(
     # lru_cache is sync; offload to a thread so the pickle parse doesn't
     # block the event loop. Subsequent cache hits return in microseconds.
     windows = await asyncio.to_thread(_load_session_windows, participant_id, deap_dir)
-    return encode_session(encoder.model, windows, encoder.device)
+    return await asyncio.to_thread(encode_session, encoder.model, windows, encoder.device)
 
 
 async def retrieve_similar_tracks(
