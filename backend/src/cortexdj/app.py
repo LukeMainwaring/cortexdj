@@ -79,7 +79,7 @@ app.add_middleware(
 )
 
 
-app.include_router(api_router)
+app.include_router(api_router, prefix=config.API_PREFIX)
 
 
 @app.middleware("http")

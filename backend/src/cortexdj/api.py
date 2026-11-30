@@ -11,7 +11,6 @@ registers feature startup hooks, at import.
 
 from fastapi import APIRouter
 
-from cortexdj.core.config import get_settings
 from cortexdj.core.health import health_router
 from cortexdj.core.startup import register_startup_hook
 from cortexdj.features.chat.router import thread_router
@@ -37,7 +36,7 @@ register_session_lookup(session_service.get_session_participant_id)
 register_startup_hook(load_eeg_model_at_startup)
 register_startup_hook(load_contrastive_encoder_at_startup)
 
-api_router = APIRouter(prefix=get_settings().API_PREFIX)
+api_router = APIRouter()
 
 # core
 api_router.include_router(health_router)
