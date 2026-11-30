@@ -37,8 +37,6 @@ register_session_lookup(session_service.get_session_participant_id)
 register_startup_hook(load_eeg_model_at_startup)
 register_startup_hook(load_contrastive_encoder_at_startup)
 
-# Read at import on purpose: the routes' paths are fixed when the router is built, so a test
-# that reconfigures Settings cannot move them. Do not copy this into code a test reconfigures.
 api_router = APIRouter(prefix=get_settings().API_PREFIX)
 
 # core
