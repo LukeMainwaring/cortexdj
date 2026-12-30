@@ -109,16 +109,6 @@ UV_PROJECT_ENVIRONMENT=backend/.venv uvx library-skills --no-tool-skill install 
   -s building-pydantic-ai-agents -s logfire-instrumentation -s fastapi
 ```
 
-### Vendored Matt Pocock skills
-
-The skills copied from `mattpocock/skills` are listed in `.agents/skills/VENDORED.md` with the upstream commit they were last synced to. Check for drift:
-
-```bash
-./scripts/check-vendored-skills.sh
-```
-
-For each skill under **Changed since pin**, read the upstream commits and apply them to our copy: copy the upstream file when the skill has no local edits, hand-apply the change when `VENDORED.md` marks it `(customized)`. For each skill under **New upstream skills**, ask the user whether to vendor it. On yes, copy the skill directory into `.agents/skills/` and add it to the **Vendored** list; on no, add it to **Not vendored**. Either way it never shows as new again. Finish by setting `Upstream commit:` in `VENDORED.md` to the upstream head the script printed.
-
 ## Phase 5: Validate
 
 Run linting, type checking, and tests to catch any issues from the version bumps:
@@ -185,8 +175,6 @@ Size the report to the update. When every bump is patch or minor and nothing fro
 | Package | Old Version | New Version |
 |---------|-------------|-------------|
 | ... | ... | ... |
-
-Add a **Vendored skills** row: old pin, new pin, which skills changed, which were added.
 
 ### 2. Breaking Changes
 
