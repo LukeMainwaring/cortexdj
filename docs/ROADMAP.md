@@ -47,6 +47,7 @@
 ## Phase 5: Spotify Deep Integration
 
 - "Now Playing" correlation — persist live EEG + track metadata during Spotify playback, then classify brain state per track (depends on Phase 3 live-stream endpoint)
+- Playlist from chosen tracks — build a new playlist from tracks the user picked, such as the top 5 retrieved; today a new playlist can only be built from a mood
 - Library analysis — scan user's saved tracks and predict brain-state compatibility
 - Collaborative filtering — "users with similar brain patterns also liked..."
 - Audio feature correlation — correlate Spotify energy/danceability/acousticness with arousal/valence from `EegSegment`

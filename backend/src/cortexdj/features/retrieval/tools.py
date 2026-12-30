@@ -55,8 +55,8 @@ async def retrieve_tracks_from_brain_state(
     }
     if not tracks:
         payload["note"] = (
-            "The retrieval index is empty. To populate it, run "
-            "`uv run --directory backend seed-track-index` on the server. "
+            "The retrieval index is empty. To populate it, restore the track index "
+            "on the server as DEVELOPMENT.md describes. "
             "Once populated, this tool returns tracks whose CLAP audio "
             "embeddings are closest to the session's EEG embedding in "
             "the learned contrastive space."
