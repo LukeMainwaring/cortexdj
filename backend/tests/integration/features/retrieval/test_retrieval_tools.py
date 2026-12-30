@@ -17,7 +17,7 @@ from cortexdj.features.retrieval.encoder import ContrastiveEncoder, override_con
 from tests.factories import create_session, create_track_audio_embedding, make_deps, make_run_context
 
 
-async def test_an_empty_index_returns_no_tracks_and_a_note_naming_the_seed_command(db_session: AsyncSession) -> None:
+async def test_an_empty_index_returns_no_tracks_and_a_note_pointing_at_the_restore(db_session: AsyncSession) -> None:
     session = await create_session(db_session, participant_id="P01")
 
     with override_contrastive_encoder(None):
@@ -28,7 +28,9 @@ async def test_an_empty_index_returns_no_tracks_and_a_note_naming_the_seed_comma
     assert payload["session_id"] == session.id
     assert payload["k"] == 10
     assert payload["tracks"] == []
-    assert "seed-track-index" in payload["note"]
+    assert "DEVELOPMENT.md" in payload["note"]
+    # The seed command can't finish and deletes its miss log, so the note must not send anyone to it.
+    assert "seed-track-index" not in payload["note"]
 
 
 async def test_k_is_echoed_unchanged_even_out_of_range(db_session: AsyncSession) -> None:
